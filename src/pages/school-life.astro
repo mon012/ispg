@@ -141,8 +141,31 @@ const facilities = [
     </div>
   </section>
 
+  {/* --------------------------------------------------------- halloween */}
+  <section class="section alt">
+    <div class="container">
+      <div data-reveal>
+        <SectionHeading
+          size="sm"
+          eyebrow="Events"
+          title="Halloween <em>2026</em>"
+          lead="Costumes, games and a lot of fun. One minute from this year's Halloween day on campus."
+        />
+      </div>
+      <div class="video" data-reveal>
+        <iframe
+          loading="lazy"
+          title="Halloween 2026 at ISPG"
+          src="https://play.gumlet.io/embed/6aeeff3cd49b8893474f8fae?background=false&autoplay=false&loop=false&disable_player_controls=false"
+          referrerpolicy="origin"
+          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
   <ExploreLinks
-    alt
     eyebrow="Keep looking"
     title="The rest of the <em>day</em>"
     items={[
@@ -161,6 +184,23 @@ const facilities = [
 </BaseLayout>
 
 <style>
+  .video {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    max-width: 960px;
+    margin: 2.5rem auto 0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #000;
+  }
+  .video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
   .fac {
     list-style: none;
     margin: var(--sp-12) 0 0;
