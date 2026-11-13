@@ -53,6 +53,28 @@ const summaries = [
     bg="paper"
   />
 
+  <section class="section">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Inside the classroom"
+        title="A day of <em>creating</em> and discovering"
+        lead="A short look at our classrooms — children building, exploring and solving problems together."
+        align="center"
+        size="md"
+      />
+      <div class="video" data-reveal>
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/bKw0ReKQqrQ?rel=0"
+          title="Inside the classroom at ISPG"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
   {summaries.map((s, i) => (
     <section class:list={['section', i % 2 === 0 && 'alt']}>
       <div class="container">
@@ -101,6 +123,9 @@ const summaries = [
 </BaseLayout>
 
 <style>
+  .video { max-width: 960px; margin: var(--sp-8) auto 0; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-md); background: #000; }
+  .video iframe { width: 100%; height: 100%; border: 0; display: block; }
+
   .sum { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(var(--sp-8), 5vw, var(--sp-16)); align-items: center; }
   .sum.is-reversed .sum__media { order: 2; }
 
