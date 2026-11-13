@@ -37,7 +37,7 @@ export const pillars: Pillar[] = [
     body:
       'Movement is part of every day, not a slot on the timetable. Swimming in our 25-metre pool, sport, climbing and outdoor play build strength and confidence. Active bodies help children focus and learn.',
     accent: 'var(--flair-active)',
-    image: '/media/site/class/class-13.webp',
+    image: '/media/site/football.webp',
   },
   {
     letter: 'I',
