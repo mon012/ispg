@@ -18,7 +18,40 @@ const { formId, class: className = '' } = Astro.props;
   </noscript>
 </div>
 
-<script is:inline src="https://cdn.deftform.com/embed.js" async></script>
+<script>
+  // Forms sit low on the page, so Deftform's script (and the iframe it injects)
+  // only loads once a form is within ~800px of the screen — a jump link such as
+  // "#register" brings it straight in.
+  const hosts = document.querySelectorAll<HTMLElement>('.deftform');
+  const load = () => {
+    if (document.querySelector('script[data-deftform]')) return;
+    const s = document.createElement('script');
+    s.src = 'https://cdn.deftform.com/embed.js';
+    s.async = true;
+    s.dataset.deftform = '';
+    document.body.append(s);
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    hosts.forEach((h) => io.observe(h));
+  } else {
+    load();
+  }
+
+  // Deftform injects its iframe untitled and names it a moment later; title it
+  // on arrival so screen readers (and the a11y audit) never see a nameless frame.
+  hosts.forEach((host) => {
+    const name = (frame: HTMLIFrameElement) => {
+      if (!frame.title) frame.title = 'Registration form';
+    };
+    host.querySelectorAll('iframe').forEach(name);
+    new MutationObserver((records) => {
+      for (const r of records) r.addedNodes.forEach((n) => n instanceof HTMLIFrameElement && name(n));
+    }).observe(host, { childList: true, subtree: true });
+  });
+</script>
 
 <style>
   .deft {

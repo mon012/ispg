@@ -5,47 +5,54 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 import Eyebrow from '../components/ui/Eyebrow.astro';
 import Button from '../components/ui/Button.astro';
-import GumletVideo from '../components/sections/GumletVideo.astro';
+import YouTubeVideo from '../components/sections/YouTubeVideo.astro';
 import DeftForm from '../components/sections/DeftForm.astro';
 import Icon from '../components/site/Icon.astro';
-import { embeds, contact } from '../data/site';
+import { embeds } from '../data/site';
 import { pillars } from '../data/flair';
 import { cam } from '../data/accreditation';
 
-/** Campaign landing page — noindex, and deliberately outside the main nav. */
-const facts = [
-  { icon: 'clock' as const, label: 'Time', value: '8:30 AM – 12:00 PM' },
-  { icon: 'map-pin' as const, label: 'Venue', value: 'ISPG campus, Ban Tai, Koh Phangan' },
-  { icon: 'users' as const, label: 'For', value: 'Families with children aged 2–11' },
+/** Campaign landing page (Google Ads) — noindex, and deliberately outside the main nav.
+ *  The event date lives in the Deftform embed, so this page needs no edit per round. */
+const facts: { icon: 'clock' | 'map-pin' | 'users'; label: string; value: string; href?: string }[] = [
+  { icon: 'clock', label: 'Time', value: '10:00 AM – 12:00 PM' },
+  {
+    icon: 'map-pin',
+    label: 'Venue',
+    value: 'International School of Pha Ngan, Koh Phangan, Surat Thani',
+    href: 'https://maps.app.goo.gl/DhZXShXxC9SvTV2G8',
+  },
+  { icon: 'users', label: 'For', value: 'The whole family' },
 ];
 
-const schedule = [
-  { time: '8:30 – 9:00 AM', title: 'Registration & badge pick-up' },
-  { time: '9:00 – 9:10 AM', title: 'Welcome' },
-  { time: '9:15 – 9:50 AM', title: 'Open House presentation', note: 'ISPG overview, programmes and facilities.' },
-  { time: '9:50 – 10:00 AM', title: 'Change into sports kit', note: 'Students get ready for the activity session.' },
-  { time: '10:00 – 11:30 AM', title: 'Sports activity finale', note: 'Swimming, rock climbing and Montessori stations.' },
-  { time: '11:30 AM – 12:00 PM', title: 'Prize-giving & group photo' },
-];
-
-const gallery = [
-  { src: '/media/site/openhouse-badges.webp', alt: 'Name badges ready for ISPG Open House guests' },
-  { src: '/media/site/badges.webp', alt: 'Visitor badges at ISPG Open House' },
-  { src: '/media/site/medals.webp', alt: 'Medals for the Open House prize-giving' },
+const oh = (f: string) => `/media/site/openhouse/${f}.webp`;
+/** Gallery wall: `size` sets the tile's span (big 2×2, wide 2×1, tall 1×2). The order is laid out to fill
+ *  4 columns × 5 rows with no gaps, so swap photos in place rather than reordering. */
+const gallery: { src: string; alt: string; size?: 'big' | 'wide' | 'tall' }[] = [
+  { size: 'big', src: oh('presentation'), alt: 'Parents listening to a presentation at an ISPG Open House' },
+  { size: 'tall', src: oh('parents-chat'), alt: 'An ISPG staff member talking with visiting parents' },
+  { src: oh('teacher-puppet'), alt: 'A teacher playing with a young child and a tiger hand puppet' },
+  { src: oh('montessori-classroom'), alt: 'A teacher with pupils in a bright Montessori classroom' },
+  { size: 'wide', src: oh('pool'), alt: 'The ISPG swimming pool with starting blocks' },
+  { size: 'tall', src: oh('floor-play'), alt: 'Pupils building with construction toys on the classroom floor' },
+  { src: oh('football-kick'), alt: 'A pupil in a yellow kit kicking a football on the pitch' },
+  { size: 'big', src: oh('football-pitch-training'), alt: 'Aerial view of children training on the ISPG football pitch' },
+  { src: oh('classroom-lesson'), alt: 'A teacher leading a lesson in a primary classroom' },
+  { size: 'wide', src: oh('computer-lab'), alt: 'Pupils working at computers in the ISPG computer room' },
 ];
 ---
 
 <BaseLayout
   title="Open House"
-  description={`Experience ${cam('the Cambridge Curriculum', 'our international curriculum')} brought to life — watch your child climb, swim and discover learning that feels like play.`}
+  description="Bring the whole family to the ISPG Open House on Koh Phangan, 10:00 AM – 12:00 PM. Tour the campus, meet the teachers and register your family's spot."
   noindex
   image="/media/site/campus-aerial-2.webp"
 >
   <section class="ohero">
     <div class="ohero__media">
       <Image
-        src={img('/media/site/campus-aerial-2.webp')!}
-        alt="Aerial view of the ISPG campus by the sea on Koh Phangan"
+        src={img(oh('campus-aerial-sea'))!}
+        alt="Aerial view of the ISPG campus and pool by the sea on Koh Phangan"
         widths={[768, 1280, 1920]}
         sizes="100vw"
         loading="eager"
@@ -58,8 +65,8 @@ const gallery = [
       <Eyebrow color="var(--sky-300)" align="center">Open House · ISPG Koh Phangan</Eyebrow>
       <h1 class="ohero__title">Learning that feels like <em>play</em></h1>
       <p class="ohero__lead">
-        Experience {cam('our Cambridge Curriculum', 'our international curriculum')} brought to life. Watch your child climb, swim
-        and discover — while you tour the campus and meet the educators.
+        Bring the whole family to enjoy a special experience and discover where your child’s next chapter of
+        learning and growth could begin at ISPG!
       </p>
       <Button variant="primary" size="lg" href="#register">Save your family’s spot</Button>
 
@@ -67,7 +74,10 @@ const gallery = [
         {facts.map((f) => (
           <li>
             <Icon name={f.icon} size={17} />
-            <span><span class="ohero__flabel">{f.label}</span>{f.value}</span>
+            <span>
+                <span class="ohero__flabel">{f.label}</span>
+                {f.href ? <a class="fact__link" href={f.href} target="_blank" rel="noopener">{f.value}</a> : f.value}
+              </span>
           </li>
         ))}
       </ul>
@@ -77,7 +87,7 @@ const gallery = [
   {/* ------------------------------------------------------------- film */}
   <section class="section">
     <div class="container film">
-      <div data-reveal><GumletVideo id={embeds.openHouseFilm} title="ISPG Open House film" /></div>
+      <div data-reveal><YouTubeVideo id={embeds.openHouseYouTube} title="ISPG Academics: Curious Minds at Work" /></div>
     </div>
   </section>
 
@@ -92,12 +102,12 @@ const gallery = [
           eyebrow="What you’ll see"
           eyebrowColor="var(--sky-300)"
           title="An Open House where your child <em>participates</em>"
-          lead="Your family explores our FLAIR approach while your child takes part in real ISPG activities — rock climbing, swimming and Montessori learning stations."
+          lead={`Your family explores our FLAIR approach and ${cam('the Cambridge Curriculum', 'our international curriculum')} while your child takes part in real ISPG activities.`}
         />
       </div>
       <ul class="pillars">
         {pillars.map((p, i) => (
-          <li data-reveal data-reveal-delay={i * 80}>
+          <li style={`--i:${i}`} data-reveal data-reveal-delay={i * 80}>
             <span class="pillars__letter" style={`background:${p.accent}`} aria-hidden="true">{p.letter}</span>
             <span class="pillars__name">{p.name}</span>
           </li>
@@ -106,40 +116,20 @@ const gallery = [
     </div>
   </section>
 
-  {/* --------------------------------------------------------- schedule */}
-  <section class="section">
-    <div class="container">
-      <div data-reveal>
-        <SectionHeading size="sm" eyebrow="The morning" title="Hour by <em>hour</em>" />
-      </div>
-      <ol class="sched">
-        {schedule.map((s, i) => (
-          <li data-reveal data-reveal-delay={i * 60}>
-            <time class="sched__time">{s.time}</time>
-            <div>
-              <h3 class="sched__title">{s.title}</h3>
-              {s.note && <p class="sched__note">{s.note}</p>}
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
   {/* ---------------------------------------------------------- gallery */}
   <section class="section alt">
     <div class="container">
       <div data-reveal>
-        <SectionHeading size="sm" eyebrow="Last time" title="From our <em>previous</em> Open House" />
+        <SectionHeading size="sm" eyebrow="Life at ISPG" title="A look <em>around</em> campus" />
       </div>
       <ul class="gallery">
         {gallery.map((g, i) => (
-          <li data-reveal data-reveal-delay={Math.min(i, 8) * 40}>
+          <li class:list={[g.size && `gallery__${g.size}`]} data-reveal data-reveal-delay={Math.min(i, 8) * 40}>
             <Image
               src={img(g.src)!}
               alt={g.alt}
-              widths={[400, 800]}
-              sizes="(min-width: 900px) 400px, 90vw"
+              widths={[400, 800, 1200]}
+              sizes={g.size === 'big' || g.size === 'wide' ? '(min-width: 900px) 640px, 100vw' : '(min-width: 900px) 320px, 50vw'}
               loading="lazy"
               decoding="async"
             />
@@ -159,11 +149,18 @@ const gallery = [
           eyebrow="Register"
           eyebrowColor="var(--sky-300)"
           title="Spaces are <em>limited</em>"
-          lead="Secure your family’s spot for a morning of swimming, climbing and Montessori activities."
+          lead="Pick the date that suits you in the form and secure your family’s spot."
         />
-        <ul class="reg__contact">
-          <li><Icon name="phone" size={17} /><a href={contact.phoneHref}>{contact.phoneDisplay}</a></li>
-          <li><Icon name="mail" size={17} /><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+        <ul class="reg__facts">
+          {facts.filter((f) => f.label !== 'For').map((f) => (
+            <li>
+              <Icon name={f.icon} size={20} />
+              <span>
+                <span class="ohero__flabel">{f.label}</span>
+                {f.href ? <a class="fact__link" href={f.href} target="_blank" rel="noopener">{f.value}</a> : f.value}
+              </span>
+            </li>
+          ))}
         </ul>
       </div>
       <div data-reveal data-reveal-delay="90">
@@ -224,6 +221,8 @@ const gallery = [
     margin-bottom: 2px;
   }
   .ohero__facts li > span { text-align: left; }
+  .fact__link { color: inherit; text-decoration: underline; text-decoration-color: rgba(255,255,255,.45); text-underline-offset: 3px; }
+  .fact__link:hover { color: var(--sky-300); text-decoration-color: currentColor; }
 
   .film { max-width: 900px; }
 
@@ -243,30 +242,23 @@ const gallery = [
   }
   .pillars__name { font-size: var(--fs-sm); color: #fff; font-weight: var(--fw-semibold); line-height: 1.3; }
 
-  .sched { list-style: none; margin: var(--sp-10) 0 0; padding: 0; display: grid; gap: 0; }
-  .sched li {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: var(--sp-6);
-    padding: var(--sp-5) 0;
-    border-top: 1px solid var(--border-hairline);
-  }
-  .sched li:last-child { border-bottom: 1px solid var(--border-hairline); }
-  .sched__time { font-weight: var(--fw-bold); color: var(--accent-primary); font-size: var(--fs-sm); letter-spacing: 0.02em; padding-top: 3px; }
-  .sched__title { margin: 0; font-family: var(--font-display); font-size: 1.35rem; color: var(--navy-700); font-weight: var(--fw-semibold); }
-  .sched__note { margin: 4px 0 0; color: var(--text-muted); font-size: var(--fs-sm); }
-
   .gallery {
     list-style: none;
     margin: var(--sp-10) 0 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: clamp(150px, 17vw, 240px);
+    grid-auto-flow: dense;
     gap: var(--sp-3);
   }
+  .gallery li { min-width: 0; }
+  .gallery__big { grid-column: span 2; grid-row: span 2; }
+  .gallery__wide { grid-column: span 2; }
+  .gallery__tall { grid-row: span 2; }
   .gallery img {
     width: 100%;
-    aspect-ratio: 1;
+    height: 100%;
     object-fit: cover;
     border-radius: var(--r-md);
     display: block;
@@ -276,17 +268,60 @@ const gallery = [
   .gallery img:hover { transform: scale(1.04); box-shadow: var(--shadow-md); }
 
   .reg { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(var(--sp-10), 5vw, var(--sp-16)); align-items: start; }
-  .reg__contact { list-style: none; margin: var(--sp-8) 0 0; padding: 0; display: grid; gap: 12px; }
-  .reg__contact li { display: flex; gap: 12px; align-items: center; color: var(--text-on-navy); }
-  .reg__contact :global(.icon) { color: var(--sky-300); }
-  .reg__contact a { color: var(--text-on-navy); text-decoration: none; }
-  .reg__contact a:hover { color: var(--sky-300); }
-
-  @media (max-width: 1000px) { .gallery { grid-template-columns: repeat(4, 1fr); } .pillars { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 900px) { .reg { grid-template-columns: 1fr; } }
-  @media (max-width: 700px) {
-    .sched li { grid-template-columns: 1fr; gap: var(--sp-2); }
-    .gallery { grid-template-columns: repeat(3, 1fr); }
+  .reg__facts { list-style: none; margin: var(--sp-8) 0 0; padding: 0; display: grid; gap: var(--sp-5); max-width: 44ch; }
+  .reg__facts li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding-top: var(--sp-5);
+    border-top: 1px solid rgba(255,255,255,.16);
+    color: #fff;
+    font-size: var(--fs-base, 1rem);
+    line-height: 1.45;
   }
-  @media (max-width: 520px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
+  .reg__facts :global(.icon) { color: var(--sky-300); flex: none; margin-top: 2px; }
+
+  @media (max-width: 900px) { .reg { grid-template-columns: 1fr; gap: var(--sp-8); } }
+  @media (max-width: 700px) {
+    /* Stacked facts read as one left-aligned column, icons lined up. */
+    .ohero__facts { flex-direction: column; align-items: flex-start; align-self: stretch; gap: var(--sp-5); }
+    .ohero__facts li { align-items: flex-start; }
+    .ohero__facts :global(.icon) { flex: none; margin-top: 2px; }
+    .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 42vw; }
+  }
+  /* Phones: the five FLAIR letters sit round a ring instead of a ragged 2-column grid.
+     Positioned with left/top (not transform) so the data-reveal animation still works. */
+  @media (max-width: 700px) {
+    .pillars {
+      --r: min(110px, 30vw);
+      --cy: calc(var(--r) + 34px);
+      position: relative;
+      display: block;
+      width: 100%;
+      max-width: 360px;
+      height: calc(var(--cy) + var(--r) * 0.81 + 84px);
+      margin-inline: auto;
+    }
+    .pillars::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: var(--cy);
+      width: calc(var(--r) * 2);
+      height: calc(var(--r) * 2);
+      margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1);
+      border: 1px dashed rgba(255,255,255,.22);
+      border-radius: 50%;
+    }
+    .pillars li {
+      --a: calc(-90deg + var(--i) * 72deg);
+      position: absolute;
+      width: 112px;
+      left: calc(50% + cos(var(--a)) * var(--r));
+      top: calc(var(--cy) + sin(var(--a)) * var(--r));
+      margin: -26px 0 0 -56px;
+      gap: 8px;
+    }
+    .pillars__name { font-size: var(--fs-xs); background: var(--navy-800); padding: 2px 6px; border-radius: 6px; }
+  }
 </style>

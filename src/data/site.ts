@@ -53,6 +53,8 @@ export const embeds = {
   schoolFilm: '69a1148caf2815c95613a1df',
   openHouseFilm: '69882fdb924a60df4b2fbf06',
   blueDolphinsFilm: '699fdf13ba6c1c14db2c3cc9',
+  /** YouTube id — "ISPG Academics: Curious Minds at Work", shown on the Open House landing page. */
+  openHouseYouTube: 'bKw0ReKQqrQ',
   /** Deftform form ids. */
   applicationForm: '1cb36d6d-c2d9-4b80-b3e3-23d74b4cf44a',
   openHouseForm: 'e2a931b0-7aca-4c4a-acdc-88b93acbf836',

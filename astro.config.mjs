@@ -29,6 +29,10 @@ export default defineConfig({
 
   server: { port: process.env.PORT ? Number(process.env.PORT) : 4321 },
 
+  // YouTube posters for <YouTubeVideo> are fetched at build time and served
+  // as resized local WebP, instead of a full-size JPEG from i.ytimg.com.
+  image: { domains: ['i.ytimg.com'] },
+
   // 301s for URLs the old WordPress site had indexed that don't exist at the
   // same path in this rebuild — keeps their accumulated Search Console
   // authority instead of letting it 404 away. See public/_redirects for the
