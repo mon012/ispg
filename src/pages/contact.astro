@@ -91,17 +91,10 @@ const channels = [
           <address class="find__addr">
             <Icon name="map-pin" size={18} />
             <span>
-              {contact.address.street}<br />
-              {contact.address.locality}<br />
-              {contact.address.region} {contact.address.postcode}<br />
-              {contact.address.country}
+              {contact.address.street}, {contact.address.locality},
+              {contact.address.region} {contact.address.postcode}, {contact.address.country}
             </span>
           </address>
-
-          <a class="find__link" href={contact.mapLink} target="_blank" rel="noopener noreferrer">
-            Open in Google Maps
-            <Icon name="external-link" size={14} />
-          </a>
 
           <Card tone="sky" elevation="none" class="qr">
             <Image
@@ -208,7 +201,6 @@ const channels = [
   }
   .find__addr :global(.icon) { color: var(--sky-600); margin-top: 5px; }
 
-  .find__link { display: inline-flex; align-items: center; gap: 7px; font-size: var(--fs-sm); font-weight: var(--fw-bold); }
 
   .qr { display: flex; gap: var(--sp-5); align-items: center; width: 100%; }
   .qr img { width: 110px; height: 110px; border-radius: var(--r-sm); background: #fff; padding: 6px; flex-shrink: 0; }

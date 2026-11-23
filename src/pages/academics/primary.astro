@@ -6,10 +6,26 @@ import SectionHeading from '../../components/ui/SectionHeading.astro';
 import Icon from '../../components/site/Icon.astro';
 import CtaBand from '../../components/sections/CtaBand.astro';
 import ExploreLinks from '../../components/sections/ExploreLinks.astro';
+import PhotoMosaic from '../../components/sections/PhotoMosaic.astro';
 import { primary } from '../../data/curriculum';
 import { cam } from '../../data/accreditation';
 
 const accents = ['var(--flair-future)', 'var(--flair-nature)'];
+
+const w = (n: number) => `/media/site/primary/primary-wall-${String(n).padStart(2, '0')}.webp`;
+const wall = [
+  { src: w(1), alt: 'A Primary pupil concentrating on her writing', size: 'tall' as const },
+  { src: w(2), alt: 'Pupils at their desks in a Primary classroom' },
+  { src: w(3), alt: 'A teacher giving a thumbs-up to a pupil' },
+  { src: w(4), alt: 'A teacher helping a pupil with his workbook', size: 'tall' as const },
+  { src: w(5), alt: 'A maths lesson on factors at the whiteboard', size: 'wide' as const },
+  { src: w(6), alt: 'Pupils practising solfège hand signs in music', size: 'wide' as const },
+  { src: w(7), alt: 'Pupils holding up cups in a rhythm game' },
+  { src: w(8), alt: 'Two pupils working through a worksheet together' },
+  { src: w(9), alt: 'A smiling pupil turning round in class', size: 'wide' as const },
+  { src: w(10), alt: 'Pupils writing while their teacher works at the whiteboard' },
+  { src: w(11), alt: 'A Primary pupil waving with a pencil in hand' },
+];
 ---
 
 <BaseLayout
@@ -42,6 +58,9 @@ const accents = ['var(--flair-future)', 'var(--flair-nature)'];
             constant; the depth, independence and ambition grow.
           </p>
         </div>
+      </div>
+      <div class="wall">
+        <PhotoMosaic photos={wall} />
       </div>
     </div>
   </section>
@@ -76,6 +95,7 @@ const accents = ['var(--flair-future)', 'var(--flair-nature)'];
 </BaseLayout>
 
 <style>
+  .wall { margin-top: var(--sp-12, 64px); }
   .intro {
     display: grid;
     grid-template-columns: 0.85fr 1.15fr;

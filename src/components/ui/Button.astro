@@ -4,7 +4,7 @@
  * sky tint, onNavy = white pill for dark sections. One primary per view.
  */
 interface Props {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'onNavy';
+  variant?: 'primary' | 'navy' | 'secondary' | 'ghost' | 'onNavy';
   size?: 'sm' | 'md' | 'lg';
   href?: string;
   type?: 'button' | 'submit' | 'reset';
@@ -68,6 +68,10 @@ const cls = ['btn', `btn--${variant}`, `btn--${size}`, className].filter(Boolean
 
   .btn--primary { background: var(--accent-primary); color: #fff; }
   .btn--primary:hover { background: var(--accent-primary-hover); color: #fff; }
+
+  .btn--navy { background: var(--navy-700); color: #fff; }
+  .btn--navy:hover { background: var(--navy-800); color: #fff; }
+
 
   .btn--secondary { background: transparent; color: var(--navy-700); border-color: var(--navy-700); }
   .btn--secondary:hover { background: var(--navy-700); color: #fff; }

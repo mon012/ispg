@@ -1,0 +1,72 @@
+---
+/* A photo wall in the same mosaic grid as the home page: fixed-height rows,
+   each tile declares how many rows/columns it spans and object-fit crops.
+   Order matters — grid-auto-flow: dense fills gaps, but the sequence decides
+   which shape lands where. */
+import { Image } from 'astro:assets';
+import { img } from '../../lib/images';
+
+export interface MosaicPhoto {
+  src: string;
+  alt: string;
+  size?: 'wide' | 'tall';
+}
+
+interface Props {
+  photos: MosaicPhoto[];
+}
+
+const { photos } = Astro.props;
+---
+
+<div class="mosaic">
+  {photos.map((p, i) => (
+    <div
+      class:list={['mosaic__tile', p.size === 'tall' && 'is-tall', p.size === 'wide' && 'is-wide']}
+      data-reveal
+      data-reveal-delay={(i % 4) * 60}
+    >
+      <Image
+        src={img(p.src)!}
+        alt={p.alt}
+        widths={[560, 1120]}
+        sizes={p.size === 'wide' ? '(min-width: 900px) 1120px, 100vw' : '(min-width: 900px) 560px, 50vw'}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  ))}
+</div>
+
+<style>
+  .mosaic {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 90px;
+    grid-auto-flow: dense;
+    gap: 14px;
+  }
+  .mosaic__tile {
+    grid-row: span 2;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    background: var(--navy-800);
+  }
+  .mosaic__tile.is-wide { grid-column: span 2; grid-row: span 3; }
+  .mosaic__tile.is-tall { grid-row: span 5; }
+  .mosaic__tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (max-width: 860px) {
+    .mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 84px; }
+  }
+  @media (max-width: 620px) {
+    .mosaic { gap: 10px; grid-auto-rows: 66px; }
+    .mosaic__tile.is-tall { grid-row: span 4; }
+  }
+</style>

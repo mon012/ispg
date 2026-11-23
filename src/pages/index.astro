@@ -111,20 +111,20 @@ type MosaicTile =
 
 const mosaic: MosaicTile[] = [
   { kind: 'image', src: '/media/site/class/class-00.webp' },
-  { kind: 'video', id: '6a866973ed1e919cbbb2798c', label: 'ISPG school life clip 1' },
+  { kind: 'video', id: '6b03b71198a74c685f8fe4f6', label: 'ISPG school life clip 1' },
   { kind: 'image', src: '/media/site/class/class-08.webp' },
-  { kind: 'image', src: '/media/site/class/class-12.webp' },
+  { kind: 'image', src: '/media/site/class/class-teacher-help.webp' },
   { kind: 'video', id: '6a86697327a811c66a1bb664', label: 'ISPG school life clip 2' },
   { kind: 'image', src: '/media/site/class/class-15.webp', size: 'wide' },
   { kind: 'image', src: '/media/site/class/class-38.webp' },
-  { kind: 'video', id: '6a866973f180d34362d5f34e', label: 'ISPG school life clip 3' },
+  { kind: 'image', src: '/media/site/class/flag-raising.webp', size: 'tall' },
   { kind: 'image', src: '/media/site/football.webp', size: 'wide' },
   { kind: 'video', id: '6a86697327a811c66a1bb663', label: 'ISPG school life clip 4' },
 ];
 
 const stages = [
   {
-    image: '/media/site/class/class-29.webp',
+    image: '/media/site/class/class-reading.webp',
     tag: 'Ages 2–5',
     title: 'Kindergarten',
     body:
@@ -231,7 +231,7 @@ const stages = [
     <div class="mosaic">
       {mosaic.map((tile, i) => (
         <div
-          class:list={['mosaic__tile', tile.kind === 'video' && 'is-tall', tile.kind === 'image' && tile.size === 'wide' && 'is-wide']}
+          class:list={['mosaic__tile', (tile.kind === 'video' || tile.size === 'tall') && 'is-tall', tile.kind === 'image' && tile.size === 'wide' && 'is-wide']}
           data-reveal
           data-reveal-delay={i * 60}
         >
@@ -378,7 +378,7 @@ const stages = [
     <div class="container">
       <div class="stages__head" data-reveal>
         <SectionHeading size="sm" eyebrow="Curriculum" title="Learning that <em>grows</em> with your child" />
-        <Button variant="ghost" href="/academics/">
+        <Button variant="navy" href="/academics/">
           All academics
           <Icon name="arrow-right" size={15} slot="icon-right" />
         </Button>
