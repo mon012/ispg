@@ -8,7 +8,7 @@ export const site = {
   legalName: 'International School Of Pha Ngan',
   tagline: `${cam('A Cambridge education', 'An international education')} that develops the whole child`,
   description:
-    `ISPG is ${cam('a Cambridge Curriculum international school', 'an international curriculum school')} on Koh Phangan for children aged 2 to 11 — Montessori foundations, English-medium teaching and a whole-child approach guided by our FLAIR philosophy.`,
+    `ISPG is ${cam('a Cambridge Curriculum international school', 'an international curriculum school')} on Koh Phangan for children aged 2 to 11 — hands-on early years, English-medium teaching and a whole-child approach guided by our FLAIR philosophy.`,
   url: 'https://ispg.ac.th',
 } as const;
 

@@ -57,7 +57,7 @@ const descriptions: Record<string, string> = {
   [c(20)]: 'Young pupils working with learning materials on the floor',
   [c(21)]: 'A teacher with her class in a bright ISPG classroom',
   [c(22)]: 'Kindergarten pupils working with learning materials',
-  [c(23)]: 'A pupil working with Montessori materials',
+  [c(23)]: 'A pupil working with hands-on learning materials',
   [c(24)]: 'The ISPG computer room',
   [c(25)]: 'Pupils working at computers in the ISPG computer room',
   [c(26)]: 'A smiling pupil in an ISPG classroom',

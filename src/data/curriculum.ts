@@ -24,7 +24,7 @@ export const kindergarten: Stage[] = [
     ages: 'Ages 2–3',
     ageRange: [2, 3],
     intro:
-      'Children begin their Montessori journey in a warm, prepared environment.',
+      'Children begin their learning journey in a warm, prepared environment.',
     body:
       'In Nursery, children aged 2 to 3 build curiosity and confidence through hands-on, child-led activities. Daily routines encourage independence and self-assurance, in a prepared environment designed just for them.',
     keyAreasLead:
@@ -46,7 +46,7 @@ export const kindergarten: Stage[] = [
     intro:
       'Children deepen their learning across five key areas, each progressing at their own pace.',
     body:
-      `Casa builds on our Montessori foundation within ${cam('the Cambridge Curriculum', 'our international curriculum')}. We balance structured learning with playful exploration to prepare children for Primary. Literacy, numeracy and communication grow through engaging, meaningful activities — alongside emotional wellbeing and curiosity.`,
+      `Casa builds on what children start in Nursery within ${cam('the Cambridge Curriculum', 'our international curriculum')}. We balance structured learning with playful exploration to prepare children for Primary. Literacy, numeracy and communication grow through engaging, meaningful activities — alongside emotional wellbeing and curiosity.`,
     keyAreasLead:
       'Structured play sits alongside early academics, building towards Key Stage 1. Literacy and numeracy grow next to independence and social skills, so children arrive at Primary ready for the classroom and for each other.',
     keyAreas: [
@@ -107,8 +107,8 @@ export const primary: Stage[] = [
   },
 ];
 
-/** The four Montessori principles that shape the Early Years rooms. */
-export const montessoriPrinciples = [
+/** The four early-years principles that shape the Early Years rooms. */
+export const earlyYearsPrinciples = [
   {
     title: 'Child-Led Learning',
     body: 'Children pick their own activities based on what they enjoy and want to learn.',
