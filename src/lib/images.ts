@@ -74,7 +74,6 @@ const descriptions: Record<string, string> = {
   [c(37)]: 'A teacher working with pupils during an art lesson',
   [c(38)]: 'A pupil concentrating on her writing',
   [c(39)]: 'A pupil listening closely during a lesson',
-  '/media/site/football.webp': 'ISPG pupils playing football on the school pitch',
   '/media/site/football-pitch-aerial.webp': 'Aerial view of the ISPG football pitch',
   '/media/site/campus-aerial.webp': 'Aerial view of the ISPG campus and its 25-metre pool',
   '/media/site/campus-aerial-2.webp': 'Aerial view of the ISPG campus by the sea on Koh Phangan',
