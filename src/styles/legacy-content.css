@@ -258,3 +258,13 @@
   color: var(--navy-700);
 }
 .legacy-content .ig-link a:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+
+/* Facebook post/video embeds: Facebook's plugin iframes cap at 500px wide and
+   set their own shape, so centre them and size by orientation rather than the
+   16:9 default above. */
+.legacy-content .fb-embed { text-align: center; }
+.legacy-content .fb-embed iframe { max-width: 500px; margin-inline: auto; overflow: hidden; }
+.legacy-content .fb-embed--portrait iframe { aspect-ratio: 9 / 16; max-width: 360px; }
+.legacy-content .fb-embed--landscape iframe { aspect-ratio: 16 / 9; }
+.legacy-content .fb-embed--post iframe { aspect-ratio: auto; height: 729px; }
+.legacy-content .fb-embed figcaption { margin-top: 0.6em; font-size: 0.9em; opacity: 0.75; }

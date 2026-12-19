@@ -148,27 +148,38 @@ const facilities = [
     </div>
   </section>
 
-  {/* --------------------------------------------------------- halloween */}
+  {/* ------------------------------------------------------------ events */}
   <section class="section alt">
     <div class="container">
       <div data-reveal>
         <SectionHeading
           size="sm"
           eyebrow="Events"
-          title="Halloween <em>2026</em>"
-          lead="Costumes, games and a lot of fun. One minute from this year's Halloween day on campus."
+          title="Our year, <em>together</em>"
+          lead="Games, music, costumes and a lot of happy faces. A minute each from this year's biggest days on campus."
         />
       </div>
-      <div class="video" data-reveal>
-        <iframe
-          loading="lazy"
-          title="Halloween 2026 at ISPG"
-          src="https://play.gumlet.io/embed/6aeeff3cd49b8893474f8fae?background=false&autoplay=false&loop=false&disable_player_controls=false"
-          referrerpolicy="origin"
-          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write"
-          allowfullscreen
-        ></iframe>
-      </div>
+      <ul class="events">
+        <li data-reveal>
+          <YouTubeVideo id="LBcfPVY3Jgo" title="Winter Fair 2026 at ISPG" poster="sddefault" />
+          <h3 class="events__title">Winter Fair 2026</h3>
+          <p class="events__copy">Games, prizes, snacks and live music from our pupils on the big stage.</p>
+        </li>
+        <li data-reveal data-reveal-delay="70">
+          <div class="video">
+            <iframe
+              loading="lazy"
+              title="Halloween 2026 at ISPG"
+              src="https://play.gumlet.io/embed/6aeeff3cd49b8893474f8fae?background=false&autoplay=false&loop=false&disable_player_controls=false"
+              referrerpolicy="origin"
+              allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <h3 class="events__title">Halloween 2026</h3>
+          <p class="events__copy">Costumes, games and a lot of fun on Halloween day.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -191,14 +202,25 @@ const facilities = [
 </BaseLayout>
 
 <style>
+  .events {
+    list-style: none;
+    margin: var(--sp-12) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(var(--sp-6), 3vw, var(--sp-10));
+  }
+  .events__title { margin: var(--sp-5) 0 0; font-size: 1.25rem; }
+  .events__copy { margin: var(--sp-2) 0 0; color: var(--text-muted); line-height: var(--lh-body); }
+
+  /* Gumlet player in the same rounded 16:9 shell as YouTubeVideo. */
   .video {
     position: relative;
     aspect-ratio: 16 / 9;
-    max-width: 960px;
-    margin: 2.5rem auto 0;
-    border-radius: 16px;
+    border-radius: var(--r-lg);
     overflow: hidden;
-    background: #000;
+    background: var(--navy-800);
+    box-shadow: var(--shadow-lg);
   }
   .video iframe {
     position: absolute;
@@ -259,6 +281,7 @@ const facilities = [
 
   @media (max-width: 900px) {
     .fac { grid-template-columns: 1fr; }
+    .events { grid-template-columns: 1fr; }
     .spot { grid-template-columns: 1fr; }
     .spot.is-reversed .spot__media { order: 0; }
   }

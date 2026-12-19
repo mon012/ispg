@@ -8,15 +8,18 @@ interface Props {
   id: string;
   title?: string;
   class?: string;
+  /** YouTube only makes `maxresdefault` for HD uploads; `sddefault` (640px)
+   *  always exists — use it when the max-res poster 404s and breaks the build. */
+  poster?: 'maxresdefault' | 'sddefault';
 }
-const { id, title = 'School film', class: className = '' } = Astro.props;
+const { id, title = 'School film', class: className = '', poster = 'maxresdefault' } = Astro.props;
 ---
 
 <div class:list={['ytv', className]} data-yt={id}>
   <button class="ytv__btn" type="button" aria-label={`Play video: ${title}`}>
     <Image
       class="ytv__poster"
-      src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}
+      src={`https://i.ytimg.com/vi/${id}/${poster}.jpg`}
       alt=""
       width={1280}
       height={720}

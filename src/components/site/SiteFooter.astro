@@ -1,15 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { site, contact, social, footerNav, legalNav, staffPortal, parentPortal } from '../../data/site';
+import { site, contact, social, footerNav, legalNav } from '../../data/site';
 import { img } from '../../lib/images';
 
 const year = new Date().getFullYear();
-
-/** The two Google Sites workspaces. A portal whose URL is still a placeholder
- *  renders as plain text — a link to "#" would reload the page and look
- *  broken. Dropping the real URL into site.ts turns it into a link. */
-const portals = [staffPortal, parentPortal].map((p) => ({ ...p, ready: p.href.startsWith('http') }));
 ---
 
 <footer class="ftr">
@@ -65,20 +60,6 @@ const portals = [staffPortal, parentPortal].map((p) => ({ ...p, ready: p.href.st
 
     <div class="ftr__base">
       <p>© {year} {site.legalName}. All rights reserved.</p>
-      <ul class="ftr__utility">
-        {portals.map((p) => (
-          <li>
-            {p.ready ? (
-              <a class="ftr__portal" href={p.href} target="_blank" rel="noopener noreferrer">
-                {p.label}
-                <Icon name="external-link" size={13} />
-              </a>
-            ) : (
-              <span class="ftr__portal ftr__portal--soon">{p.label}</span>
-            )}
-          </li>
-        ))}
-      </ul>
     </div>
   </div>
 </footer>
@@ -142,23 +123,11 @@ const portals = [staffPortal, parentPortal].map((p) => ({ ...p, ready: p.href.st
     margin-top: var(--sp-16);
     padding-top: var(--sp-6);
     border-top: 1px solid rgba(255, 255, 255, 0.14);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
+    text-align: center;
     font-size: 13px;
     color: var(--text-on-navy-muted);
   }
-  .ftr__base p { margin: 0; max-width: 62ch; }
-  .ftr__utility { display: flex; flex-wrap: wrap; gap: 20px; list-style: none; margin: 0; padding: 0; }
-  .ftr__utility a { color: var(--text-on-navy-muted); text-decoration: none; }
-  .ftr__utility a:hover { color: var(--sky-300); }
-  /* Staff link — same weight as the legal links, with the usual "leaves the
-     site" marker so nobody expects it to be a page of ours. */
-  .ftr__portal { display: inline-flex; align-items: center; gap: 6px; }
-  /* A portal without a URL yet: same place in the row, visibly not clickable. */
-  .ftr__portal--soon { opacity: 0.55; }
+  .ftr__base p { margin: 0 auto; max-width: 62ch; }
 
   @media (max-width: 1080px) {
     .ftr__grid { grid-template-columns: 1fr 1fr 1fr; gap: var(--sp-10); }
