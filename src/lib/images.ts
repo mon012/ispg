@@ -74,6 +74,12 @@ const descriptions: Record<string, string> = {
   [c(37)]: 'A teacher working with pupils during an art lesson',
   [c(38)]: 'A pupil concentrating on her writing',
   [c(39)]: 'A pupil listening closely during a lesson',
+  '/media/site/class/class-boy-colouring.webp': 'A Key Stage 2 pupil colouring a worksheet at his desk',
+  '/media/site/class/class-curly-reading.webp': 'A pupil reading his book at his desk, classmates working behind him',
+  '/media/site/class/class-primary-writing.webp': 'Primary pupils writing at their desks by the classroom window',
+  '/media/site/class/class-reading.webp': 'A young pupil following the words in her book with a pencil',
+  '/media/site/class/class-teacher-help.webp': 'A teacher pointing to a page as he helps a pupil with her work',
+  '/media/site/class/flag-raising.webp': 'Two pupils raising the Thai flag at the start of the school day',
   '/media/site/football-pitch-aerial.webp': 'Aerial view of the ISPG football pitch',
   '/media/site/campus-aerial.webp': 'Aerial view of the ISPG campus and its 25-metre pool',
   '/media/site/campus-aerial-2.webp': 'Aerial view of the ISPG campus by the sea on Koh Phangan',
@@ -87,6 +93,6 @@ const descriptions: Record<string, string> = {
 };
 
 /** Alt text for a shared `/media/...` photo, or `fallback` when it has none. */
-export function altFor(path: string | null | undefined, fallback = 'International School of Phangan'): string {
+export function altFor(path: string | null | undefined, fallback = 'International School of Pha Ngan'): string {
   return (path && descriptions[path]) || fallback;
 }

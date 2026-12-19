@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import SectionHeading from '../ui/SectionHeading.astro';
 import { pathway } from '../../data/curriculum';
-import { img } from '../../lib/images';
+import { img, altFor } from '../../lib/images';
 
 /** The animated Pupil Pathway — a dotted curve that draws in on scroll with a
  *  portrait medallion at each stage. Shared by the homepage and /academics/. */
@@ -61,7 +61,7 @@ const tops = [150, 40, 130, 10];
               <span class:list={['pathway__medal', i % 2 === 1 && 'is-large']}>
                 <Image
                   src={img(p.image.replace('/site/', '/site/thumb/'))!}
-                  alt={`${p.stage} at ISPG`}
+                  alt={altFor(p.image, `${p.stage} at ISPG`)}
                   widths={[110, 220]}
                   sizes="110px"
                   loading="lazy"

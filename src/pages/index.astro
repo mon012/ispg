@@ -390,7 +390,7 @@ const stages = [
               <Image
                 class="stagecard__img"
                 src={img(s.image)!}
-                alt={`${s.title} at ISPG`}
+                alt={altFor(s.image, `${s.title} at ISPG`)}
                 widths={[560, 1120]}
                 sizes="(min-width: 900px) 560px, 100vw"
                 loading="lazy"
